@@ -1,0 +1,49 @@
+========================================================================
+PHASE 1: MULTI-OMICS DATASET INSPECTION & QUALITY ASSESSMENT REPORT
+========================================================================
+Source Directory: dataset\Extracted_BRCA_HNSC_LGG_THCA
+
+1. LABEL FILES INSPECTION
+  - labels.csv shape: (2263, 4), columns: ['sample_id', 'cancer_type', 'label_num', 'pan_cancer_label_num']
+  - label_num.csv shape: (2263, 1), columns: ['Label']
+  - Missing values in labels.csv: 0
+  - Duplicate sample_ids in labels.csv: 0
+  - Class distribution (cancer_type):
+      BRCA: 757 (33.45%)
+      HNSC: 506 (22.36%)
+      LGG: 506 (22.36%)
+      THCA: 494 (21.83%)
+
+2. MOLECULAR MODALITIES INSPECTION
+  [CNV]
+    Shape: (3105, 2264) | Orientation: feature-by-sample (ID col: 'Sample')
+    Features: 3105 (duplicates: 0)
+    Samples: 2263 (duplicates: 0) | Unique Patients: 2263
+    Missing (NaN): 0 (0.0000%) | Inf: 0 | Non-numeric coerced: 0
+    Distribution: min=-3.7153, q25=-0.4778, median=-0.3321, q75=0.0333, max=10.3105, mean=-0.0534, std=0.9105
+  [Methy]
+    Shape: (3139, 2264) | Orientation: feature-by-sample (ID col: 'sample')
+    Features: 3139 (duplicates: 0)
+    Samples: 2263 (duplicates: 0) | Unique Patients: 2263
+    Missing (NaN): 0 (0.0000%) | Inf: 0 | Non-numeric coerced: 0
+    Distribution: min=-2.8221, q25=-0.8527, median=0.2010, q75=0.9706, max=2.7001, mean=0.0980, std=1.0063
+  [miRNA]
+    Shape: (383, 2264) | Orientation: feature-by-sample (ID col: 'sample')
+    Features: 383 (duplicates: 0)
+    Samples: 2263 (duplicates: 0) | Unique Patients: 2263
+    Missing (NaN): 0 (0.0000%) | Inf: 0 | Non-numeric coerced: 0
+    Distribution: min=-5.2866, q25=-0.6038, median=-0.1422, q75=0.5630, max=8.3153, mean=-0.0048, std=0.9785
+  [mRNA]
+    Shape: (3217, 2264) | Orientation: feature-by-sample (ID col: 'sample')
+    Features: 3217 (duplicates: 0)
+    Samples: 2263 (duplicates: 0) | Unique Patients: 2263
+    Missing (NaN): 0 (0.0000%) | Inf: 0 | Non-numeric coerced: 0
+    Distribution: min=-4.5961, q25=-0.6579, median=-0.1550, q75=0.6876, max=7.0701, mean=0.0566, std=1.0194
+
+3. CROSS-MODALITY SAMPLE & PATIENT ALIGNMENT
+  - Total unique samples (union): 2263
+  - Common samples across all 4 modalities: 2263
+  - Samples missing >=1 modality: 0
+  - Total unique patients (union): 2263
+  - Common patients across all 4 modalities: 2263
+========================================================================

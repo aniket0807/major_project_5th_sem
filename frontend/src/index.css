@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ground: #f9fafb;
+    --surface: #ffffff;
+    --raised: #f4f5f6;
+    --active: #eeeeee;
+    --border: #e8e8e8;
+    --rule: #f2f2f2;
+    --control: #d1d5db;
+    --text: #111111;
+    --muted: #5f6368;
+    --faint: #6b6b6b;
+    --primary: #1d1f20;
+    --accent: #1d5fbf;
+    --positive: #247b50;
+    --pill-positive-bg: #dcfae5;
+    --pill-positive-ink: #04250e;
+    --negative: #c4242a;
+    --pill-negative-bg: #ffedea;
+    --pill-negative-ink: #831c1e;
+    --pill-warning-bg: #fffbeb;
+    --pill-warning-ink: #92400e;
+    --grid: #e5e5e5;
+  }
+
+  html {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background-color: var(--ground);
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: var(--primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

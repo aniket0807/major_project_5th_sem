@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph S1["Stage 1: Multi-Omics Inputs"]
+        I1["CNV\n(B, 500)"]
+        I2["DNA Methylation (Methy)\n(B, 500)"]
+        I3["miRNA Expression\n(B, 383)"]
+        I4["mRNA Expression\n(B, 500)"]
+        MK["Binary Availability Mask\nm in {0, 1}^(B, 4)"]
+    end
+
+    subgraph S2["Stage 2: Modality-Specific Encoders (ModalityEncoder x 4)"]
+        E1["CNV Encoder\nLinear(500->128)->LN->ReLU->Drop(0.3)\n->Linear(128->64)->LN->ReLU"]
+        E2["Methy Encoder\nLinear(500->128)->LN->ReLU->Drop(0.3)\n->Linear(128->64)->LN->ReLU"]
+        E3["miRNA Encoder\nLinear(383->128)->LN->ReLU->Drop(0.3)\n->Linear(128->64)->LN->ReLU"]
+        E4["mRNA Encoder\nLinear(500->128)->LN->ReLU->Drop(0.3)\n->Linear(128->64)->LN->ReLU"]
+    end
+
+    subgraph S3["Stage 3: Missing-Modality Handling"]
+        M1["Latent Masking\nz_CNV * m_0 (B, 64)"]
+        M2["Latent Masking\nz_Methy * m_1 (B, 64)"]
+        M3["Latent Masking\nz_miRNA * m_2 (B, 64)"]
+        M4["Latent Masking\nz_mRNA * m_3 (B, 64)"]
+    end
+
+    subgraph S4["Stage 4: ConfidenceGatedFusion"]
+        R1["Reliability Estimators x 4\nLinear(64->32)->ReLU->Linear(32->1)"]
+        MA["Masked Attention\nmasked_fill(m==0, -1e9) -> Softmax * m / sum"]
+        WF["Weighted Fusion\nz_fused = sum(w_i * z_i) (B, 64)"]
+    end
+
+    subgraph S5["Stage 5 & 6: Classification & Output"]
+        CL["Shared Classifier Head\nDropout(0.3) [Train] -> Linear(64->4)"]
+        OUT["Predicted Class (B, 4)\n0: BRCA | 1: HNSC | 2: LGG | 3: THCA"]
+    end
+
+    I1 --> E1 --> M1
+    I2 --> E2 --> M2
+    I3 --> E3 --> M3
+    I4 --> E4 --> M4
+    MK -.-> M1 & M2 & M3 & M4 & MA
+    M1 & M2 & M3 & M4 --> R1 --> MA --> WF
+    M1 & M2 & M3 & M4 --> WF
+    WF --> CL --> OUT

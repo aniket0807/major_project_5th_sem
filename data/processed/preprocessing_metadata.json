@@ -1,0 +1,27 @@
+{
+  "random_seed": 42,
+  "top_k": 500,
+  "splits": {
+    "train": 1584,
+    "val": 339,
+    "test": 340
+  },
+  "features": {
+    "CNV": {
+      "raw": 3105,
+      "selected": 500
+    },
+    "Methy": {
+      "raw": 3139,
+      "selected": 500
+    },
+    "miRNA": {
+      "raw": 383,
+      "selected": 383
+    },
+    "mRNA": {
+      "raw": 3217,
+      "selected": 500
+    }
+  }
+}

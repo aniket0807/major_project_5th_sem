@@ -1,0 +1,7 @@
+model,parameters,train_time_sec,test_inference_ms
+Early Fusion,250052,6.77,4.95
+MOGONET,154116,12.39,16.08
+M3Care,292804,11.17,5.91
+MUSE,280516,10.98,3.99
+MAGNET,292996,12.42,4.51
+MAMF-Net,284808,Pre-trained,5.58
